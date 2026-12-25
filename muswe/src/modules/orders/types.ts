@@ -26,7 +26,12 @@ export interface OrderShipping {
   city_name: string
   district_name: string
   postal_code: string
+  country_code?: string | null
+  country_name?: string | null
+  courier_code?: string | null
   courier_name: string
+  courier_service_name?: string | null
+  biteship_order_id?: string | null
   tracking_number: string | null
   shipped_at: string | null
   delivered_at: string | null

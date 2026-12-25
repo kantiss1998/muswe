@@ -579,8 +579,13 @@ export type Database = {
       }
       order_shipping: {
         Row: {
+          biteship_order_id: string | null
           city_name: string
+          country_code: string | null
+          country_name: string | null
+          courier_code: string | null
           courier_name: string | null
+          courier_service_name: string | null
           created_at: string
           delivered_at: string | null
           district_name: string
@@ -597,8 +602,13 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          biteship_order_id?: string | null
           city_name: string
+          country_code?: string | null
+          country_name?: string | null
+          courier_code?: string | null
           courier_name?: string | null
+          courier_service_name?: string | null
           created_at?: string
           delivered_at?: string | null
           district_name: string
@@ -615,8 +625,13 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          biteship_order_id?: string | null
           city_name?: string
+          country_code?: string | null
+          country_name?: string | null
+          courier_code?: string | null
           courier_name?: string | null
+          courier_service_name?: string | null
           created_at?: string
           delivered_at?: string | null
           district_name?: string

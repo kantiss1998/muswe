@@ -1,6 +1,6 @@
 import React from 'react'
 import { AdminPanel, Input } from '@/shared/components'
-import { Check, X, Edit2 } from 'lucide-react'
+import { Check, X, Edit2, Printer } from 'lucide-react'
 
 interface AdminOrderShippingPanelProps {
   orderShipping?: {
@@ -21,6 +21,7 @@ interface AdminOrderShippingPanelProps {
   setEditResiNumber: (val: string) => void
   setIsEditingResi: (val: boolean) => void
   handleUpdateResi: () => void
+  handlePrintResi?: () => void
   isUpdatingTracking: boolean
 }
 
@@ -31,6 +32,7 @@ export function AdminOrderShippingPanel({
   setEditResiNumber,
   setIsEditingResi,
   handleUpdateResi,
+  handlePrintResi,
   isUpdatingTracking,
 }: AdminOrderShippingPanelProps): React.JSX.Element {
   return (
@@ -95,6 +97,15 @@ export function AdminOrderShippingPanel({
                     >
                       <Edit2 size={12} />
                     </button>
+                    {handlePrintResi && (
+                      <button
+                        onClick={handlePrintResi}
+                        className="inline-flex items-center gap-1 ml-1 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider border border-neutral-800 text-neutral-800 hover:bg-neutral-900 hover:text-white transition"
+                        title="Cetak Label Resi"
+                      >
+                        <Printer size={11} /> Cetak Resi
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

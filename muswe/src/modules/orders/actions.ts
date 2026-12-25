@@ -251,7 +251,26 @@ export async function createSecureOrderAction(params: CreateOrderParams) {
     }
 
     // Proceed with creating the order
-    return await orderService.createOrder(secureParams)
+    const orderResult = await orderService.createOrder(secureParams)
+
+    // Persist exact Biteship courier_code & courier_service_code for reliable waybill generation
+    if (orderResult.success && orderResult.data?.order_id && selectedRate.courier_code) {
+      try {
+        const { createAdminClient } = await import('@/lib/supabase/admin')
+        const adminClient = createAdminClient()
+        await adminClient
+          .from('order_shipping')
+          .update({
+            courier_code: selectedRate.courier_code,
+            courier_service_name: selectedRate.courier_service_code || null,
+          })
+          .eq('order_id', orderResult.data.order_id)
+      } catch (metaErr) {
+        safeLogError('Error saving courier metadata on order_shipping:', metaErr)
+      }
+    }
+
+    return orderResult
   } finally {
     // Release the lock
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

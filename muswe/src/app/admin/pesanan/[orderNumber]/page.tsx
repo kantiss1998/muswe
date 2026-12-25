@@ -12,11 +12,12 @@ import {
 import { Button, AdminPageHeader, AdminPanel } from '@/shared/components'
 import { createBrowserClient } from '@/lib/supabase/client'
 import { fetchInvoiceHtml } from '@/app/invoice-actions'
-import { ArrowLeft, Download } from 'lucide-react'
+import { ArrowLeft, Download, Printer } from 'lucide-react'
 import { SmartLink as Link } from '@/shared/components'
 import toast from 'react-hot-toast'
 import { AdminOrderShippingPanel } from './components/AdminOrderShippingPanel'
 import { AdminOrderStatusPanel } from './components/AdminOrderStatusPanel'
+import { openShippingLabelPrintWindow } from './utils/printShippingLabel'
 
 const supabase = createBrowserClient()
 
@@ -118,6 +119,17 @@ function AdminOrderDetailContent({ params }: AdminOrderDetailPageProps): React.J
     }
   }
 
+  const handlePrintResi = () => {
+    if (!order?.order_shipping?.tracking_number) {
+      toast.error('Nomor resi belum tersedia untuk dicetak')
+      return
+    }
+    const opened = openShippingLabelPrintWindow(order)
+    if (!opened) {
+      toast.error('Popup diblokir browser. Izinkan popup untuk mencetak resi.')
+    }
+  }
+
   const handleDownloadInvoice = async () => {
     if (!order) return
     setIsInvoiceLoading(true)
@@ -186,6 +198,15 @@ function AdminOrderDetailContent({ params }: AdminOrderDetailPageProps): React.J
               <ArrowLeft size={14} />
             </Button>
           </Link>
+          {order.order_shipping?.tracking_number && (
+            <Button
+              onClick={handlePrintResi}
+              variant="outline"
+              className="text-xs font-bold uppercase py-2.5 px-4 border-neutral-800 text-neutral-800 hover:bg-neutral-50"
+            >
+              <Printer size={13} className="mr-1.5" /> Cetak Resi
+            </Button>
+          )}
           <Button
             onClick={handleDownloadInvoice}
             variant="outline"
@@ -227,6 +248,7 @@ function AdminOrderDetailContent({ params }: AdminOrderDetailPageProps): React.J
             setEditResiNumber={setEditResiNumber}
             setIsEditingResi={setIsEditingResi}
             handleUpdateResi={handleUpdateResi}
+            handlePrintResi={handlePrintResi}
             isUpdatingTracking={updateTrackingMutation.isPending}
           />
 
